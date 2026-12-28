@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Compendium: free video lessons for open textbooks</title>
+<meta name="description" content="Free video lessons that follow free, open textbooks: Math Compendium for algebra and Margin Notes for U.S. history.">
+<link rel="canonical" href="https://open-compendium.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open Compendium">
+<meta property="og:description" content="Free video lessons that follow free, open textbooks.">
+<meta property="og:url" content="https://open-compendium.com/">
+<meta property="og:image" content="https://open-compendium.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12454F">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Caveat:wght@500&family=EB+Garamond&family=Inter:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<style>
+/* One open book: each site gets a page of it, in that site's own colors and type. */
+:root { color-scheme:light; --ui:Archivo, Arial, sans-serif; --serif:"Source Serif 4", Georgia, serif; --inter:Inter, Arial, sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:#12454F; color:#F3F5F8; font-family:var(--ui); -webkit-text-size-adjust:100%; }
+h1, h2, p { margin:0; }
+p { text-wrap:pretty; }
+a:focus-visible { outline:3px solid #FFE066; outline-offset:3px; border-radius:6px; }
+.wrap { max-width:1200px; margin:0 auto; padding:44px clamp(16px,3.2vw,40px) 36px; display:flex; flex-direction:column; gap:34px; }
+
+header { padding:0 4px; }
+h1 { font-size:clamp(38px,5.4vw,66px); line-height:1; font-weight:800; font-stretch:112%; letter-spacing:-.02em; color:#fff; }
+header p { margin-top:14px; font-size:18px; line-height:1.45; font-weight:500; color:#D5E6E9; }
+
+.book { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px 12px 22px; border-radius:16px; background:#0A2C34; box-shadow:0 26px 50px rgba(0,0,0,.32); }
+.page { position:relative; display:flex; flex-direction:column; gap:26px; }
+.page::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:var(--fold); }  /* the shadow at the fold */
+.pic { height:250px; }
+.text { display:flex; flex-direction:column; gap:10px; }
+h2 { font-size:clamp(27px,3.3vw,40px); line-height:1.05; font-weight:800; }
+.text p { max-width:27em; }
+.text .now { font-size:15px; font-weight:600; line-height:1.5; }
+.links { margin-top:auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; }
+.links a { display:inline-flex; align-items:center; gap:8px; min-height:46px; text-decoration:none; }
+.go { padding:0 22px; border-radius:999px; font-size:16px; color:#fff; }
+.go::after { content:""; position:absolute; inset:0; }  /* the whole page of the book opens the site */
+.page:hover .go { text-decoration:underline; text-underline-offset:4px; }
+.yt { position:relative; z-index:1; font-size:15px; }
+.yt:hover { text-decoration:underline !important; text-underline-offset:4px; }
+.yt svg { width:13px; height:13px; fill:currentColor; }
+
+/* Math Compendium */
+.math { --fold:linear-gradient(to left, rgba(31,38,51,.16), rgba(31,38,51,0) 72px); background:#F6F8FA; color:#1F2633;
+  padding:clamp(24px,3vw,38px) clamp(22px,4vw,52px) 34px clamp(22px,3.2vw,42px);
+  border-radius:8px 150px 150px 8px / 8px 14px 14px 8px; box-shadow:0 5px 0 #DCE2E9, 0 10px 0 #C2CBD5; }
+.math h2 { font-stretch:108%; letter-spacing:-.015em; color:#1A6E7F; }
+.math .text p:not(.now) { font:400 18px/1.5 var(--serif); }
+.math .now { color:#4F5A6B; }
+.math .go { background:#1A6E7F; font-weight:700; }
+.math .yt { color:#1A6E7F; font-weight:700; }
+.steps { display:flex; flex-direction:column; justify-content:center; gap:12px; font-family:var(--serif); }
+.eq { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); column-gap:12px; font-size:clamp(32px,3.5vw,44px); line-height:1.1; white-space:nowrap; }
+.eq > :first-child { text-align:right; }
+.why { text-align:center; font:600 15px/1.2 var(--ui); color:#1A6E7F; }
+.answer { line-height:1.3; }
+.answer b { display:inline-block; font-weight:400; background:#FFE066; padding:0 13px 0 16px; margin-right:-13px; border-radius:8px 0 0 8px; }
+.answer .is { background:#FFE066; }
+.answer span:last-child b { padding:0 16px 0 13px; margin:0 0 0 -13px; border-radius:0 8px 8px 0; }
+
+/* Margin Notes */
+.notes { --fold:linear-gradient(to right, rgba(0,0,0,.6), rgba(0,0,0,0) 72px); color:#F3EAD8;
+  background:#17130F repeating-linear-gradient(to bottom, rgba(243,234,216,0) 0 31px, rgba(243,234,216,.07) 31px 32px);
+  padding:clamp(24px,3vw,38px) clamp(20px,3vw,38px) 34px clamp(54px,6vw,84px);
+  border-radius:150px 8px 8px 150px / 14px 8px 8px 14px; box-shadow:0 5px 0 #2B241C, 0 10px 0 #3D3328; }
+.notes::after { content:""; position:absolute; top:0; bottom:0; left:clamp(30px,3.8vw,54px); width:7px; pointer-events:none;
+  border-left:2px solid rgba(201,83,59,.75); border-right:2px solid rgba(201,83,59,.75); }
+.notes h2 { font-family:var(--inter); letter-spacing:-.025em; white-space:nowrap; }
+.circled { position:relative; display:inline-block; margin-left:.22em; color:#E2B860; }
+.circled svg { position:absolute; left:-15%; top:-16%; width:130%; height:138%; overflow:visible; pointer-events:none; }
+.circled path { fill:none; stroke:#C9533B; stroke-width:3; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.notes .text p:not(.now) { font:400 20px/1.35 "EB Garamond", Georgia, serif; color:#E6DBC6; }
+.notes .now { font-family:var(--inter); color:#B9AB94; }
+.notes .links { font-family:var(--inter); font-weight:600; }
+.notes .go { background:#B8452E; }
+.notes .yt { color:#E2B860; }
+.scrap { display:flex; align-items:center; gap:clamp(14px,2vw,26px); }
+.scrap img { width:clamp(140px,17vw,204px); height:auto; aspect-ratio:204/245; flex:none; object-fit:cover; border-radius:4px; transform:rotate(-1.5deg); }
+.hand { display:flex; flex-direction:column; gap:26px; font:500 clamp(21px,2.3vw,29px)/1.05 Caveat, cursive; white-space:nowrap; }
+.hand span:first-child { color:#E98A70; transform:rotate(-3deg); }
+.hand span:last-child { color:#C9BDA8; transform:rotate(2deg); }
+
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 48px; padding:0 4px; font-size:14.5px; line-height:1.5; font-weight:500; color:#C3D9DD; }
+footer p:first-child { max-width:44em; }
+footer a { color:#FFE066; white-space:nowrap; }
+footer a:hover { color:#fff; }
+
+/* Phones: the book turns on its side, one page above the other */
+@media (max-width:820px) {
+  .book { grid-template-columns:minmax(0,1fr); padding:8px 8px 18px; }
+  .pic { height:auto; }
+  .math { --fold:linear-gradient(to top, rgba(31,38,51,.16), rgba(31,38,51,0) 60px); border-radius:8px 8px 150px 150px / 8px 8px 12px 12px; }
+  .notes { --fold:linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0) 60px); border-radius:150px 150px 8px 8px / 12px 12px 8px 8px; }
+}
+@media (max-width:380px) { .scrap img { width:116px; } .links { gap:8px 14px; } .go { padding:0 18px; } }
+@media (max-width:340px) { .scrap img { width:92px; } .hand { font-size:18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Open Compendium</h1>
+    <p>Free video lessons that follow free, open textbooks. Open the page for your subject.</p>
+  </header>
+
+  <main class="book">
+    <section class="page math">
+      <div class="pic steps" role="img" aria-label="A worked example: 7n minus 29 equals negative 15. Add 29 to both sides: 7n equals 14. Divide both sides by 7: n equals 2.">
+        <div class="eq"><span>7<i>n</i> − 29</span><span>=</span><span>−15</span></div>
+        <div class="why">Add 29 to both sides.</div>
+        <div class="eq"><span>7<i>n</i></span><span>=</span><span>14</span></div>
+        <div class="why">Divide both sides by 7.</div>
+        <div class="eq answer"><span><b><i>n</i></b></span><span class="is">=</span><span><b>2</b></span></div>
+      </div>
+      <div class="text">
+        <h2>Math Compendium</h2>
+        <p>One short video for every numbered example in the book, with every step and the reason for it.</p>
+        <p class="now">Now: Intermediate Algebra</p>
+      </div>
+      <div class="links">
+        <a class="go" href="https://mathcompendium.github.io/" aria-label="Go to the Math Compendium site">Go to the site</a>
+        <a class="yt" href="https://www.youtube.com/@MathCompendium" aria-label="Math Compendium on YouTube"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>YouTube</a>
+      </div>
+    </section>
+
+    <section class="page notes">
+      <div class="pic scrap">
+        <img src="washington.jpg" width="204" height="245" alt="Detail of the painting Washington Crossing the Delaware, with Washington's head circled in red">
+        <div class="hand"><span>painted<br>75 years later!</span><span>why does<br>this matter?</span></div>
+      </div>
+      <div class="text">
+        <h2>Margin <span class="circled">Notes<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M185.8 33.6 C192 52 176 70 143 81 C104 95 48 91 23 72 C0 54 14 33 46 21 C84 7 141 7 170 21 C191 32 193 46 183 60"/></svg></span></h2>
+        <p>A documentary-style video and a printable study guide for every chapter of the book.</p>
+        <p class="now">Now: U.S. History</p>
+      </div>
+      <div class="links">
+        <a class="go" href="https://margin-notes.github.io/" aria-label="Go to the Margin Notes site">Go to the site</a>
+        <a class="yt" href="https://www.youtube.com/channel/UCAHvEdP9hq68DnYz4_PdyZA" aria-label="Margin Notes on YouTube"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>YouTube</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Both projects are adapted from openly licensed OpenStax textbooks. Each site names its books, authors and licenses. Not affiliated with or endorsed by OpenStax.</p>
+    <p>Contact: <a href="mailto:admin@open-compendium.com">admin@open-compendium.com</a><br>Math Compendium: <a href="mailto:Math@open-compendium.com">Math@open-compendium.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
